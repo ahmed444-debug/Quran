@@ -1,0 +1,28 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+```[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
+
+*(ملاحظة صغيرة: في الصورة الثانية كان حرف `d` مقطوعاً في بداية كلمة `debug` في آخر سطر، فتم تصحيح المسار تلقائياً إلى `app/build/outputs/apk/debug/app-debug.apk` ليعمل معك بدون أخطاء عند بناء التطبيق على GitHub Actions).*[span_2](start_span)[span_2](end_span)
